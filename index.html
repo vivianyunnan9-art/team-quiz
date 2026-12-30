@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>بازل الميلاد - 4 مراحل (توزيع الـ 34 سؤال + 46 جديد)</title>
+  <title>بازل الميلاد - 4 مراحل (80 سؤالاً + مؤثرات صوتية)</title>
   <style>
     :root {
       --bg-main: #0f172a;
@@ -60,7 +60,7 @@
       gap: 8px;
     }
 
-    button, .file-label {
+    button {
       border: 1px solid var(--border);
       background: var(--bg-soft);
       color: var(--text-main);
@@ -72,7 +72,7 @@
       font-family: inherit;
     }
 
-    button:hover, .file-label:hover {
+    button:hover {
       background: #334155;
       transform: translateY(-1px);
     }
@@ -93,6 +93,11 @@
     button.btn-danger {
       background: #7f1d1d;
       border-color: #ef4444;
+    }
+
+    button.btn-sound.muted {
+      opacity: 0.65;
+      border-color: #64748b;
     }
 
     main {
@@ -137,6 +142,24 @@
 
     .badge strong { color: var(--gold); }
 
+    .badge.timer-badge {
+      font-size: 1rem;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+
+    .badge.timer-badge.urgent {
+      background: rgba(239, 68, 68, 0.25);
+      border-color: var(--danger);
+      color: #fecaca;
+      animation: pulseUrgent 0.6s infinite alternate;
+    }
+
+    @keyframes pulseUrgent {
+      from { transform: scale(1); }
+      to { transform: scale(1.06); }
+    }
+
     .stage-thumbs {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -148,9 +171,9 @@
       background: var(--bg-main);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 6px;
+      padding: 7px 6px;
       text-align: center;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--text-muted);
       cursor: pointer;
     }
@@ -160,20 +183,6 @@
       color: #f8fafc;
     }
 
-    .stage-thumb .dot {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      margin-left: 4px;
-      background: #64748b;
-    }
-
-    .stage-thumb.has-img .dot {
-      background: var(--success);
-    }
-
-    /* 5 columns x 4 rows = 20 pieces */
     .puzzle-wrapper {
       position: relative;
       width: 100%;
@@ -245,6 +254,7 @@
     .q-meta {
       display: flex;
       justify-content: space-between;
+      align-items: center;
       font-size: 0.88rem;
       color: var(--accent);
     }
@@ -361,18 +371,14 @@
 <header>
   <div class="brand">
     <h1>بازل الميلاد - مسابقة المجموعات</h1>
-    <span>الـ 34 سؤال موزعة بالتساوي + 46 سؤال جديد = 20 سؤال و20 قطعة وصورة لكل مرحلة</span>
+    <span>صور ثابتة من images • مؤثرات صوتية ومؤقت 30 ثانية • 10 أحكام</span>
   </div>
   <div class="controls" id="gradeButtons">
     <button data-grade="3">٣ ابتدائي</button>
     <button data-grade="4">٤ ابتدائي</button>
     <button data-grade="5">٥ ابتدائي</button>
     <button data-grade="6">٦ ابتدائي</button>
-    <label class="file-label" title="رفع صورة خاصة بالمرحلة الحالية">
-      رفع صورة للمرحلة الحالية
-      <input type="file" id="imgUpload" accept="image/*" hidden />
-    </label>
-    <button id="clearStageImgBtn">إزالة صورة المرحلة</button>
+    <button class="btn-sound" id="soundToggleBtn">🔊 الصوت: شغال</button>
     <button class="btn-danger" id="resetGradeBtn">إعادة ضبط المرحلة</button>
   </div>
 </header>
@@ -393,41 +399,19 @@
             <stop offset="55%" stop-color="#1c2f59"/>
             <stop offset="100%" stop-color="#354f7a"/>
           </linearGradient>
-          <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#fef08a" stop-opacity="1"/>
-            <stop offset="40%" stop-color="#facc15" stop-opacity="0.45"/>
-            <stop offset="100%" stop-color="#facc15" stop-opacity="0"/>
-          </radialGradient>
         </defs>
         <rect width="600" height="480" fill="url(#sky)"/>
-        <circle cx="80" cy="65" r="2" fill="#fef9c3"/>
-        <circle cx="150" cy="40" r="1.5" fill="#fff"/>
-        <circle cx="480" cy="60" r="2.2" fill="#fef9c3"/>
-        <circle cx="530" cy="105" r="1.8" fill="#fff"/>
-        <circle cx="300" cy="90" r="65" fill="url(#starGlow)"/>
-        <polygon points="300,32 308,78 355,90 308,102 300,148 292,102 245,90 292,78" fill="#fef08a"/>
-        <path d="M0,320 Q140,255 300,315 T600,300 L600,480 L0,480 Z" fill="#1e293b"/>
-        <polygon points="165,275 300,195 435,275" fill="#5b3a29" stroke="#7c523b" stroke-width="4"/>
-        <rect x="190" y="275" width="18" height="110" fill="#4a2e1f"/>
-        <rect x="392" y="275" width="18" height="110" fill="#4a2e1f"/>
-        <rect x="208" y="275" width="184" height="110" fill="#2c1d16" opacity="0.85"/>
-        <circle cx="252" cy="302" r="14" fill="#cbd5e1"/>
-        <path d="M232,385 Q235,320 252,316 Q269,320 272,385 Z" fill="#2563eb"/>
-        <circle cx="348" cy="296" r="15" fill="#cbd5e1"/>
-        <path d="M326,385 Q330,314 348,311 Q366,314 370,385 Z" fill="#78350f"/>
-        <circle cx="300" cy="358" r="34" fill="url(#starGlow)"/>
-        <polygon points="274,360 326,360 318,386 282,386" fill="#92400e" stroke="#d97706" stroke-width="2"/>
-        <text x="300" y="442" text-anchor="middle" fill="#fde047" font-size="26" font-weight="bold">وُلِدَ لَكُمُ الْيَوْمَ مُخَلِّصٌ</text>
+        <text x="300" y="240" text-anchor="middle" fill="#fde047" font-size="26" font-weight="bold">وُلِدَ لَكُمُ الْيَوْمَ مُخَلِّصٌ</text>
       </svg>
-      <img id="customImg" class="puzzle-bg" style="display:none;" alt="صورة البازل" />
+      <img id="stageImg" class="puzzle-bg" style="display:none;" alt="صورة البازل" />
       <div class="puzzle-grid" id="puzzleGrid"></div>
     </div>
 
     <div class="stage-thumbs" id="stageThumbs">
-      <div class="stage-thumb" data-grade="3"><span class="dot"></span>٣ ابتدائي</div>
-      <div class="stage-thumb" data-grade="4"><span class="dot"></span>٤ ابتدائي</div>
-      <div class="stage-thumb" data-grade="5"><span class="dot"></span>٥ ابتدائي</div>
-      <div class="stage-thumb" data-grade="6"><span class="dot"></span>٦ ابتدائي</div>
+      <div class="stage-thumb" data-grade="3">٣ ابتدائي · بشارة العذراء</div>
+      <div class="stage-thumb" data-grade="4">٤ ابتدائي · بشارة زكريا</div>
+      <div class="stage-thumb" data-grade="5">٥ ابتدائي · بشارة الرعاة</div>
+      <div class="stage-thumb" data-grade="6">٦ ابتدائي · رحلة المجوس</div>
     </div>
   </section>
 
@@ -443,6 +427,7 @@
     <div class="question-box">
       <div class="q-meta">
         <span id="qCat">القسم: —</span>
+        <span class="badge timer-badge" id="timerBadge">⏱️ 30 ث</span>
         <span id="qNumber">سؤال جاهز</span>
       </div>
       <div class="q-text" id="qText">اضغط على "سؤال جديد" للبدء</div>
@@ -473,7 +458,7 @@
 <div class="modal-backdrop" id="resetModal">
   <div class="modal">
     <h2>إعادة ضبط المرحلة</h2>
-    <p>هل أنت متأكد من تصفير هذه المرحلة وإعادة الـ 20 سؤالاً وقطع البازل؟ (صورة المرحلة ستبقى كما هي)</p>
+    <p>هل أنت متأكد من تصفير هذه المرحلة وإعادة الـ 20 سؤالاً وقطع البازل؟</p>
     <div class="modal-btns">
       <button class="btn-danger" id="confirmResetBtn">نعم، إعادة ضبط</button>
       <button id="cancelResetBtn">إلغاء</button>
@@ -483,9 +468,17 @@
 
 <script>
   (function () {
-    const STORAGE_KEY = "nativity_puzzle_80_balanced_v1";
+    const STORAGE_KEY = "nativity_puzzle_80_sound_v1";
     const TOTAL_PIECES = 20;
+    const QUESTION_TIME = 30;
     const LETTERS = ["أ", "ب", "ج", "د"];
+
+    const LOCKED_STAGE_IMAGES = {
+      "3": "images/3.jpg",
+      "4": "images/4.jpg",
+      "5": "images/5.jpg",
+      "6": "images/6.jpg"
+    };
 
     const CHALLENGES = [
       "قلد شخص و احنا نخمنه.",
@@ -500,10 +493,8 @@
       "قلد صوت الديك."
     ];
 
-    // الـ 34 سؤال الأصليين موزعين بالتساوي (8, 8, 9, 9) + أسئلة جديدة متنوعة (غير تقليدية) لإكمال 20 لكل مرحلة
     const QUESTIONS_BY_GRADE = {
       "3": [
-        // 8 من أسئلتك
         { id: 1, cat: "رياضي", q: "في أي نادي يلعب Lionel Messi حاليًا؟", opts: ["Inter Miami CF", "Barcelona", "Paris Saint-Germain", "Al Hilal"], ans: 0 },
         { id: 2, cat: "رياضي", q: "ما جنسية اللاعب Cristiano Ronaldo؟", opts: ["إسباني", "برتغالي", "برازيلي", "إيطالي"], ans: 1 },
         { id: 9, cat: "ديني", q: "الكل تركوني واخواتي باعوني وفي وسط الغربة كان الرب عوني", opts: ["موسى", "يوسف", "داود", "صموئيل"], ans: 1 },
@@ -512,7 +503,6 @@
         { id: 18, cat: "فوازير", q: "ما هو الشيء الذي له أسنان ولا يعض؟", opts: ["المشط", "المنشار", "السحاب", "القلم"], ans: 0 },
         { id: 25, cat: "معلومات عامة", q: "ما هو أكبر كوكب في المجموعة الشمسية؟", opts: ["الأرض", "المريخ", "كوكب المشتري", "زحل"], ans: 2 },
         { id: 26, cat: "معلومات عامة", q: "كم عدد قارات العالم؟", opts: ["5 قارات", "6 قارات", "7 قارات", "8 قارات"], ans: 2 },
-        // 12 جديدة متنوعة
         { id: 301, cat: "ديني", q: "في أي مدينة وُلد السيد المسيح بحسب البشارة؟", opts: ["الناصرة", "بيت لحم", "أورشليم", "قانا الجليل"], ans: 1 },
         { id: 302, cat: "ديني", q: "ماذا وضعوا للطفل يسوع سريرًا في المزود؟", opts: ["قماش كتان فقط", "قماطًا في مذود", "سلة قش", "فراء غنم"], ans: 1 },
         { id: 303, cat: "ديني", q: "أي نجم تتبعه المجوس للوصول إلى مكان الميلاد؟", opts: ["نجم الشمال", "نجم المشرق", "نجم الصباح", "نجم القطب"], ans: 1 },
@@ -526,9 +516,7 @@
         { id: 311, cat: "معلومات عامة", q: "أي حاسة يعتمد عليها الخفاش أكثر في تحديد الاتجاه؟", opts: ["الشم", "السمع والصدى", "التذوق", "اللمس"], ans: 1 },
         { id: 312, cat: "معلومات عامة", q: "ما الأداة التي تقيس درجة الحرارة؟", opts: ["البارومتر", "الترمومتر", "البوصلة", "الميزان"], ans: 1 }
       ],
-
       "4": [
-        // 8 من أسئلتك
         { id: 3, cat: "رياضي", q: "ما هو الرقم الشهير الذي كان يرتديه Mohamed Salah مع منتخب مصر وفي أي نادي يلعب حاليًا؟", opts: ["الرقم 7، أرسنال", "الرقم 10، ليفربول", "الرقم 11، تشيلسي", "الرقم 9، ريال مدريد"], ans: 1 },
         { id: 4, cat: "رياضي", q: "في أي مركز يلعب Kylian Mbappé؟", opts: ["حارس مرمى", "مدافع", "مهاجم (جناح/مهاجم صريح)", "خط وسط دفاعي"], ans: 2 },
         { id: 11, cat: "ديني", q: "سبت بيت ابويا علشان ابقي سعيد ولما رجعت تاني عطاني ثوب جديد", opts: ["الابن الضال", "زكا", "بارتيماوس", "لعازر"], ans: 0 },
@@ -537,7 +525,6 @@
         { id: 20, cat: "فوازير", q: "ما هو الشيء الذي يمكنه اختراق الزجاج دون أن يكسره؟", opts: ["الماء", "الحجر", "الضوء", "الرمل"], ans: 2 },
         { id: 27, cat: "معلومات عامة", q: "ما هو الحيوان الذي يُلقب بسفينة الصحراء؟", opts: ["الحصان", "الجمل", "الفيل", "الزرافة"], ans: 1 },
         { id: 28, cat: "معلومات عامة", q: "ما هو الغاز الذي نتنفسه ويحتاجه الجسم؟", opts: ["الأكسجين", "النيتروجين", "الهيليوم", "ثاني أكسيد الكربون"], ans: 0 },
-        // 12 جديدة متنوعة
         { id: 401, cat: "ديني", q: "لماذا لم يجد يوسف ومريم مكانًا في بيت لحم عند الميلاد؟", opts: ["بسبب عاصفة", "بسبب الاكتتاب والازدحام", "بسبب إغلاق المدينة", "بسبب سفر الرعاة"], ans: 1 },
         { id: 402, cat: "ديني", q: "كيف حذّر الله المجوس لئلا يرجعوا إلى هيرودس؟", opts: ["برسالة مكتوبة", "في حلم", "بصوت ملاك علني", "بمذبح حجري"], ans: 1 },
         { id: 403, cat: "ديني", q: "ما اسم المدينة التي عاد إليها الطفل يسوع وعائلته بعد مصر؟", opts: ["أريحا", "الناصرة", "بيت عنيا", "كفرناحوم"], ans: 1 },
@@ -551,9 +538,7 @@
         { id: 411, cat: "معلومات عامة", q: "ما الجزء من النبات الذي يمتص الماء والأملاح من التربة؟", opts: ["الساق", "الجذور", "الأوراق", "الزهرة"], ans: 1 },
         { id: 412, cat: "معلومات عامة", q: "كم عدد الساعات في يومين كاملين؟", opts: ["36 ساعة", "48 ساعة", "60 ساعة", "72 ساعة"], ans: 1 }
       ],
-
       "5": [
-        // 9 من أسئلتك
         { id: 5, cat: "رياضي", q: "ما اسم النادي الذي اشتهر فيه Neymar Jr قبل انتقاله لباريس؟", opts: ["Barcelona", "Juventus", "Manchester United", "Milan"], ans: 0 },
         { id: 6, cat: "رياضي", q: "من هو أفضل لاعب في العالم وحصل على جائزة الكرة الذهبية أكثر من مرة؟", opts: ["Lionel Messi", "Neymar Jr", "Harry Kane", "Luka Modric"], ans: 0 },
         { id: 13, cat: "ديني", q: "ربنا ناداني وما سمعتش الصوت وقرر اهرب ومن قدامه أفوت رموني في البحر وكنت هموت", opts: ["نوح", "يونان النبي", "لوقا", "مرقس"], ans: 1 },
@@ -563,7 +548,6 @@
         { id: 29, cat: "معلومات عامة", q: "كم عدد أيام السنة الكبيسة؟", opts: ["364 يوم", "365 يوم", "366 يوم", "367 يوم"], ans: 2 },
         { id: 30, cat: "معلومات عامة", q: "ما هو أسرع حيوان بري؟", opts: ["الأسد", "الفهد", "النمر", "الغزال"], ans: 1 },
         { id: 31, cat: "معلومات عامة", q: "ما هو الكوكب الأقرب إلى الشمس؟", opts: ["الزهرة", "الأرض", "عطارد", "المريخ"], ans: 2 },
-        // 11 جديدة متنوعة
         { id: 501, cat: "ديني", q: "ما اسم النبي الذي تنبأ أن المسيا يخرج من بيت لحم؟", opts: ["إشعياء", "ميخا", "عاموس", "حبقوق"], ans: 1 },
         { id: 502, cat: "ديني", q: "أي بشارة تبدأ بنسب يسوع المسيح ابن داود ابن إبراهيم؟", opts: ["مرقس", "متى", "لوقا", "يوحنا"], ans: 1 },
         { id: 503, cat: "ديني", q: "ما معنى اسم «عمانوئيل» المذكور في نبوة الميلاد؟", opts: ["الله يخلص", "الله معنا", "نور الأمم", "ملك السلام"], ans: 1 },
@@ -576,9 +560,7 @@
         { id: 510, cat: "معلومات عامة", q: "أي معدن يكون سائلًا في درجة حرارة الغرفة العادية؟", opts: ["الألومنيوم", "الزئبق", "النحاس", "الزنك"], ans: 1 },
         { id: 511, cat: "معلومات عامة", q: "ما اسم الطبقة الخارجية للأرض؟", opts: ["الوشاح", "القشرة الأرضية", "اللب الخارجي", "الغلاف الجوي"], ans: 1 }
       ],
-
       "6": [
-        // 9 من أسئلتك
         { id: 7, cat: "رياضي", q: "في أي نادي يلعب Omar Marmoush حاليًا؟", opts: ["مانشستر سيتي", "بوروسيا دورتموند", "بايرن ميونخ", "يوفنتوس"], ans: 0 },
         { id: 8, cat: "رياضي", q: "أي الناديين أكثر حصولًا على بطولة الدوري المصري الممتاز عبر التاريخ: الأهلي أم الزمالك؟", opts: ["الزمالك", "الأهلي", "متساويان", "الإسماعيلي"], ans: 1 },
         { id: 15, cat: "ديني", q: "أنا واحد من تلاميذ المسيح فرحت بكلامه ووشه المريح لكني ضعيف ومكنتش صريح أنكرت وقلت ما عرفوش قبل ما الديك يصيح", opts: ["يعقوب", "بطرس الرسول", "توما", "برثولماوس"], ans: 1 },
@@ -588,7 +570,6 @@
         { id: 32, cat: "معلومات عامة", q: "من هو مخترع المصباح الكهربائي؟", opts: ["نيوتن", "توماس إديسون", "أينشتاين", "جراهام بيل"], ans: 1 },
         { id: 33, cat: "معلومات عامة", q: "ما هي أكبر محيطات العالم؟", opts: ["الأطلسي", "الهندي", "المحيط الهادئ", "المتجمد الشمالي"], ans: 2 },
         { id: 34, cat: "معلومات عامة", q: "ما اسم أطول نهر في العالم؟", opts: ["الأمازون", "نهر النيل", "المسيسيبي", "دجلة"], ans: 1 },
-        // 11 جديدة متنوعة
         { id: 601, cat: "ديني", q: "من هو الكاهن الشيخ الذي بشّره الملاك بميلاد يوحنا المعمدان؟", opts: ["إيليا", "زكريا", "سمعان", "عالي"], ans: 1 },
         { id: 602, cat: "ديني", q: "في أي إنجيل وردت قصة صعود الرعاة وتسبيح الملائكة «المجد لله في الأعالي»؟", opts: ["متى", "لوقا", "مرقس", "يوحنا"], ans: 1 },
         { id: 603, cat: "ديني", q: "ما اسم الوالي الروماني الذي أصدر أمر الاكتتاب وقت الميلاد؟", opts: ["بيلاطس", "أغسطس قيصر", "هيرودس الكبير", "فيليكس"], ans: 1 },
@@ -603,10 +584,67 @@
       ]
     };
 
-    const memoryImages = { "3": null, "4": null, "5": null, "6": null };
+    let audioCtx = null;
+    let soundEnabled = true;
+
+    function getAudioCtx() {
+      if (!soundEnabled) return null;
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, duration, type = "sine", vol = 0.15, delay = 0) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime + delay;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(vol, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + duration);
+    }
+
+    function playTick(urgent = false) {
+      if (urgent) {
+        playTone(880, 0.06, "triangle", 0.18, 0);
+        playTone(660, 0.05, "triangle", 0.12, 0.16);
+      } else {
+        playTone(520, 0.04, "sine", 0.07, 0);
+      }
+    }
+
+    function playCorrectSound() {
+      playTone(523.25, 0.14, "triangle", 0.22, 0);
+      playTone(659.25, 0.14, "triangle", 0.22, 0.11);
+      playTone(783.99, 0.16, "triangle", 0.22, 0.22);
+      playTone(1046.5, 0.45, "triangle", 0.25, 0.34);
+    }
+
+    function playWrongSound() {
+      playTone(220, 0.22, "sawtooth", 0.16, 0);
+      playTone(165, 0.4, "sawtooth", 0.18, 0.18);
+    }
+
+    function playChallengeSound() {
+      playTone(440, 0.1, "square", 0.1, 0);
+      playTone(554.37, 0.1, "square", 0.1, 0.09);
+      playTone(659.25, 0.1, "square", 0.1, 0.18);
+      playTone(880, 0.28, "triangle", 0.18, 0.27);
+    }
 
     function defaultGradeState() {
-      return { usedIds: [], revealed: [], imageData: null };
+      return { usedIds: [], revealed: [] };
     }
 
     function loadState() {
@@ -617,8 +655,6 @@
         ["3", "4", "5", "6"].forEach(g => {
           if (!parsed[g] || !Array.isArray(parsed[g].usedIds) || !Array.isArray(parsed[g].revealed)) {
             parsed[g] = defaultGradeState();
-          } else if (typeof parsed[g].imageData !== "string") {
-            parsed[g].imageData = null;
           }
         });
         return parsed;
@@ -641,39 +677,112 @@
     let currentCat = "all";
     let currentQuestion = null;
     let answered = false;
+    let timerId = null;
+    let timeLeft = QUESTION_TIME;
 
     const gradeLabel = document.getElementById("currentGradeLabel");
     const revealedCount = document.getElementById("revealedCount");
     const remainingCount = document.getElementById("remainingCount");
     const puzzleGrid = document.getElementById("puzzleGrid");
-    const customImg = document.getElementById("customImg");
+    const stageImg = document.getElementById("stageImg");
     const defaultSvg = document.getElementById("defaultSvg");
     const qCat = document.getElementById("qCat");
     const qNumber = document.getElementById("qNumber");
     const qText = document.getElementById("qText");
     const optionsGrid = document.getElementById("optionsGrid");
     const feedback = document.getElementById("feedback");
+    const timerBadge = document.getElementById("timerBadge");
+    const soundToggleBtn = document.getElementById("soundToggleBtn");
 
-    function getStageImage(grade) {
-      return memoryImages[grade] || state[grade].imageData || null;
+    function stopTimer() {
+      if (timerId) {
+        clearInterval(timerId);
+        timerId = null;
+      }
+      timerBadge.classList.remove("urgent");
+    }
+
+    function startTimer() {
+      stopTimer();
+      timeLeft = QUESTION_TIME;
+      timerBadge.textContent = "⏱️ " + timeLeft + " ث";
+
+      timerId = setInterval(() => {
+        if (answered) {
+          stopTimer();
+          return;
+        }
+        timeLeft--;
+        timerBadge.textContent = "⏱️ " + timeLeft + " ث";
+
+        if (timeLeft <= 10 && timeLeft > 0) {
+          timerBadge.classList.add("urgent");
+          playTick(true);
+        } else if (timeLeft > 10) {
+          playTick(false);
+        }
+
+        if (timeLeft <= 0) {
+          stopTimer();
+          handleTimeout();
+        }
+      }, 1000);
+    }
+
+    function handleTimeout() {
+      if (answered || !currentQuestion) return;
+      answered = true;
+      playWrongSound();
+
+      const allBtns = optionsGrid.querySelectorAll(".opt-btn");
+      allBtns.forEach(b => b.disabled = true);
+      if (allBtns[currentQuestion.ans]) {
+        allBtns[currentQuestion.ans].classList.add("correct");
+      }
+
+      if (!state[currentGrade].usedIds.includes(currentQuestion.id)) {
+        state[currentGrade].usedIds.push(currentQuestion.id);
+        saveState();
+      }
+
+      feedback.textContent = "انتهى الوقت! تقدروا تاخدوا حُكم من زر (حُكم عشوائي)";
+      feedback.className = "feedback no";
+      updateStatus();
     }
 
     function applyStageImage() {
-      const src = getStageImage(currentGrade);
-      if (src) {
-        customImg.src = src;
-        customImg.style.display = "block";
-        defaultSvg.style.display = "none";
-      } else {
-        customImg.removeAttribute("src");
-        customImg.style.display = "none";
-        defaultSvg.style.display = "block";
+      const grade = currentGrade;
+      const base = "images/" + grade;
+      const candidates = [
+        LOCKED_STAGE_IMAGES[grade],
+        base + ".jpg",
+        base + ".jpeg",
+        base + ".png",
+        base + ".webp"
+      ].filter((val, i, arr) => Boolean(val) && arr.indexOf(val) === i);
+
+      let idx = 0;
+
+      function tryNext() {
+        if (idx >= candidates.length) {
+          stageImg.style.display = "none";
+          defaultSvg.style.display = "block";
+          console.warn("لم يتم العثور على صورة للمرحلة:", grade, candidates);
+          return;
+        }
+        const src = candidates[idx++];
+        stageImg.onload = () => {
+          stageImg.style.display = "block";
+          defaultSvg.style.display = "none";
+        };
+        stageImg.onerror = tryNext;
+        stageImg.src = src;
       }
 
+      tryNext();
+
       document.querySelectorAll("#stageThumbs .stage-thumb").forEach(thumb => {
-        const g = thumb.dataset.grade;
-        thumb.classList.toggle("active", g === currentGrade);
-        thumb.classList.toggle("has-img", Boolean(getStageImage(g)));
+        thumb.classList.toggle("active", thumb.dataset.grade === currentGrade);
       });
     }
 
@@ -724,6 +833,7 @@
     }
 
     function loadNextQuestion() {
+      stopTimer();
       answered = false;
       feedback.textContent = "";
       feedback.className = "feedback";
@@ -731,6 +841,8 @@
 
       const avail = getAvailableQuestions();
       if (avail.length === 0) {
+        currentQuestion = null;
+        timerBadge.textContent = "⏱️ —";
         qCat.textContent = currentCat === "all" ? "كل الأقسام" : currentCat;
         qNumber.textContent = "—";
         qText.textContent = currentCat === "all"
@@ -751,11 +863,14 @@
         btn.addEventListener("click", () => handleAnswer(idx, btn));
         optionsGrid.appendChild(btn);
       });
+
+      startTimer();
     }
 
     function handleAnswer(idx, clickedBtn) {
       if (answered || !currentQuestion) return;
       answered = true;
+      stopTimer();
 
       if (!state[currentGrade].usedIds.includes(currentQuestion.id)) {
         state[currentGrade].usedIds.push(currentQuestion.id);
@@ -767,12 +882,14 @@
 
       if (idx === currentQuestion.ans) {
         clickedBtn.classList.add("correct");
+        playCorrectSound();
         feedback.textContent = "إجابة صحيحة! تم كشف قطعة من البازل";
         feedback.className = "feedback ok";
         revealOneRandomPiece();
       } else {
         clickedBtn.classList.add("wrong");
         if (allBtns[currentQuestion.ans]) allBtns[currentQuestion.ans].classList.add("correct");
+        playWrongSound();
         feedback.textContent = "إجابة خاطئة! تقدروا تاخدوا حُكم من زر (حُكم عشوائي)";
         feedback.className = "feedback no";
       }
@@ -803,11 +920,25 @@
       });
     });
 
-    document.getElementById("nextQuestionBtn").addEventListener("click", loadNextQuestion);
-    document.getElementById("revealExtraBtn").addEventListener("click", revealOneRandomPiece);
+    soundToggleBtn.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      soundToggleBtn.textContent = soundEnabled ? "🔊 الصوت: شغال" : "🔇 الصوت: مكتوم";
+      soundToggleBtn.classList.toggle("muted", !soundEnabled);
+    });
+
+    document.getElementById("nextQuestionBtn").addEventListener("click", () => {
+      getAudioCtx();
+      loadNextQuestion();
+    });
+
+    document.getElementById("revealExtraBtn").addEventListener("click", () => {
+      playCorrectSound();
+      revealOneRandomPiece();
+    });
 
     const challengeModal = document.getElementById("challengeModal");
     document.getElementById("challengeBtn").addEventListener("click", () => {
+      playChallengeSound();
       const ch = CHALLENGES[Math.floor(Math.random() * CHALLENGES.length)];
       document.getElementById("challengeText").textContent = ch;
       challengeModal.classList.add("open");
@@ -818,9 +949,7 @@
     document.getElementById("resetGradeBtn").addEventListener("click", () => resetModal.classList.add("open"));
     document.getElementById("cancelResetBtn").addEventListener("click", () => resetModal.classList.remove("open"));
     document.getElementById("confirmResetBtn").addEventListener("click", () => {
-      const keepImg = state[currentGrade].imageData;
       state[currentGrade] = defaultGradeState();
-      state[currentGrade].imageData = keepImg;
       saveState();
       resetModal.classList.remove("open");
       buildPuzzle();
@@ -828,31 +957,8 @@
       loadNextQuestion();
     });
 
-    document.getElementById("imgUpload").addEventListener("change", (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        const dataUrl = ev.target.result;
-        memoryImages[currentGrade] = dataUrl;
-        state[currentGrade].imageData = dataUrl;
-        saveState();
-        applyStageImage();
-      };
-      reader.readAsDataURL(file);
-      e.target.value = "";
-    });
-
-    document.getElementById("clearStageImgBtn").addEventListener("click", () => {
-      memoryImages[currentGrade] = null;
-      state[currentGrade].imageData = null;
-      saveState();
-      applyStageImage();
-    });
-
     buildPuzzle();
     updateStatus();
-    loadNextQuestion();
   })();
 </script>
 </body>
